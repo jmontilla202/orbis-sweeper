@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Build, test, and install the Orbis Sweeper study for MotiveWave 7.1.5.
+# Build, test, and install the Orbis Sweeper study for MotiveWave.
 # Requires: Temurin JDK 27 at ~/tools/jdk-27.0.1.1+4 (override with JDK_HOME),
-# MotiveWave installed at the default Windows path (WSL mount).
+# MotiveWave installed at /usr/share/motivewave (override with MW_HOME).
 set -euo pipefail
 cd "$(dirname "$0")"
 
 JDK="${JDK_HOME:-$HOME/tools/jdk-27.0.1.1+4}/bin"
-MW="/mnt/c/Program Files (x86)/MotiveWave"
-SDK="$MW/lib/mwave_sdk.jar"
-EXT="/mnt/c/Users/Jose A Montilla/MotiveWave Extensions"
+MW="${MW_HOME:-/usr/share/motivewave}"
+SDK="$MW/jar/mwave_sdk.jar"
+EXT="${MW_EXT:-$HOME/MotiveWave Extensions}"
 
 rm -rf build/classes build/test-classes
 mkdir -p build/classes build/test-classes
